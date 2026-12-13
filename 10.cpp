@@ -3,126 +3,126 @@
 #include <string>
 using namespace std;
 
-class Angajat {
+class Fabrica {
 private:
     const int id;
-    string nume;
-    int nrPrime;
-    float* prime;
+    string denumire;
+    int nrProduse;
+    float* preturi;
 
 public:
-    static int nrAngajati;
+    static int nrFabrici;
 
     // Constructor default
-    Angajat() : id(++nrAngajati) {
-        this->nume = "Angajat necunoscut";
-        this->nrPrime = 0;
-        this->prime = nullptr;
+    Fabrica() : id(++nrFabrici) {
+        this->denumire = "Fabrica necunoscuta";
+        this->nrProduse = 0;
+        this->preturi = nullptr;
     }
 
     // Constructor cu mai multi parametri
-    Angajat(string nume, int nrPrime, float* prime)
-        : id(++nrAngajati) {
+    Fabrica(string denumire, int nrProduse, float* preturi)
+        : id(++nrFabrici) {
 
-        this->nume = nume;
-        this->nrPrime = nrPrime;
+        this->denumire = denumire;
+        this->nrProduse = nrProduse;
 
-        this->prime = new float[nrPrime];
+        this->preturi = new float[nrProduse];
 
-        for (int i = 0; i < this->nrPrime; i++) {
-            this->prime[i] = prime[i];
+        for (int i = 0; i < this->nrProduse; i++) {
+            this->preturi[i] = preturi[i];
         }
 
-        delete[] prime;
+        delete[] preturi;
     }
 
     // Constructor de copiere
-    Angajat(const Angajat& copie) : id(++nrAngajati) {
-        this->nume = copie.nume;
-        this->nrPrime = copie.nrPrime;
+    Fabrica(const Fabrica& copie) : id(++nrFabrici) {
+        this->denumire = copie.denumire;
+        this->nrProduse = copie.nrProduse;
 
-        if (copie.prime != nullptr) {
-            this->prime = new float[this->nrPrime];
+        if (copie.preturi != nullptr) {
+            this->preturi = new float[this->nrProduse];
 
-            for (int i = 0; i < this->nrPrime; i++) {
-                this->prime[i] = copie.prime[i];
+            for (int i = 0; i < this->nrProduse; i++) {
+                this->preturi[i] = copie.preturi[i];
             }
         }
         else {
-            this->prime = nullptr;
+            this->preturi = nullptr;
         }
     }
 
     // Supraincarcarea operatorului =
-    void operator=(const Angajat& copie) {
+    void operator=(const Fabrica& copie) {
         if (this != &copie) {
-            this->nume = copie.nume;
-            this->nrPrime = copie.nrPrime;
+            this->denumire = copie.denumire;
+            this->nrProduse = copie.nrProduse;
 
-            if (this->prime != nullptr) {
-                delete[] this->prime;
-                this->prime = nullptr;
+            if (this->preturi != nullptr) {
+                delete[] this->preturi;
+                this->preturi = nullptr;
             }
 
-            if (copie.prime != nullptr) {
-                this->prime = new float[this->nrPrime];
+            if (copie.preturi != nullptr) {
+                this->preturi = new float[this->nrProduse];
 
-                for (int i = 0; i < this->nrPrime; i++) {
-                    this->prime[i] = copie.prime[i];
+                for (int i = 0; i < this->nrProduse; i++) {
+                    this->preturi[i] = copie.preturi[i];
                 }
             }
             else {
-                this->prime = nullptr;
+                this->preturi = nullptr;
             }
         }
     }
 
     // Getter pentru vectorul dinamic
-    float* getPrime() {
-        float* vPrime = new float[this->nrPrime];
+    float* getPreturi() {
+        float* vPreturi = new float[this->nrProduse];
 
-        for (int i = 0; i < this->nrPrime; i++) {
-            vPrime[i] = this->prime[i];
+        for (int i = 0; i < this->nrProduse; i++) {
+            vPreturi[i] = this->preturi[i];
         }
 
-        return vPrime;
+        return vPreturi;
     }
 
     // Setter pentru vectorul dinamic
-    void setPrime(float* vPrime, int dim) {
-        this->nrPrime = dim;
+    void setPreturi(float* vPreturi, int dim) {
+        this->nrProduse = dim;
 
-        if (this->prime != nullptr) {
-            delete[] this->prime;
-            this->prime = nullptr;
+        if (this->preturi != nullptr) {
+            delete[] this->preturi;
+            this->preturi = nullptr;
         }
 
-        if (vPrime != nullptr) {
-            this->prime = new float[this->nrPrime];
+        if (vPreturi != nullptr) {
+            this->preturi = new float[this->nrProduse];
 
-            for (int i = 0; i < this->nrPrime; i++) {
-                this->prime[i] = vPrime[i];
+            for (int i = 0; i < this->nrProduse; i++) {
+                this->preturi[i] = vPreturi[i];
             }
 
-            delete[] vPrime;
+            delete[] vPreturi;
         }
         else {
-            this->prime = nullptr;
-            this->nrPrime = 0;
+            this->preturi = nullptr;
+            this->nrProduse = 0;
         }
     }
 
     // Metoda de afisare
     void afisare() {
         cout << endl << "ID: " << this->id;
-        cout << endl << "Nume: " << this->nume;
-        cout << endl << "Nr prime: " << this->nrPrime;
+        cout << endl << "Denumire: " << this->denumire;
+        cout << endl << "Nr produse: " << this->nrProduse;
 
-        if (this->prime != nullptr) {
-            cout << endl << "Prime: ";
+        if (this->preturi != nullptr) {
+            cout << endl << "Preturi: ";
 
-            for (int i = 0; i < this->nrPrime; i++) {
-                cout << this->prime[i] << " lei ";
+            for (int i = 0; i < this->nrProduse; i++) {
+                cout << this->preturi[i] << " lei ";
             }
         }
 
@@ -130,69 +130,76 @@ public:
     }
 
     // Operatorul << (afisare)
-    friend void operator<<(ostream& out, const Angajat& a) {
-        out << endl << "ID: " << a.id;
-        out << endl << "Nume: " << a.nume;
-        out << endl << "Nr prime: " << a.nrPrime;
+    friend void operator<<(ostream& out, const Fabrica& f) {
+        out << endl << "ID: " << f.id;
+        out << endl << "Denumire: " << f.denumire;
+        out << endl << "Nr produse: " << f.nrProduse;
 
-        if (a.prime != nullptr) {
-            out << endl << "Prime: ";
+        if (f.preturi != nullptr) {
+            out << endl << "Preturi: ";
 
-            for (int i = 0; i < a.nrPrime; i++) {
-                out << a.prime[i] << " lei ";
+            for (int i = 0; i < f.nrProduse; i++) {
+                out << f.preturi[i] << " lei ";
             }
         }
 
         out << endl;
     }
 
-    // SUPRAINCARCAREA OPERATORULUI CAST
-    explicit operator int() {
-        return this->nrPrime;
+    // SUPRAINCARCAREA OPERATORULUI *=
+    void operator*=(float valoare) {
+        for (int i = 0; i < this->nrProduse; i++) {
+            this->preturi[i] *= valoare;
+        }
     }
 
     // Destructor
-    ~Angajat() {
-        if (this->prime != nullptr) {
-            delete[] this->prime;
+    ~Fabrica() {
+        if (this->preturi != nullptr) {
+            delete[] this->preturi;
         }
     }
 };
 
-int Angajat::nrAngajati = 0;
+int Fabrica::nrFabrici = 0;
 
 int main() {
 
     // Testare constructor default
-    Angajat a1;
+    Fabrica f1;
 
     // Testare constructor cu parametri
-    float* prime = new float[3]{500, 700, 1000};
-    Angajat a2("Maria", 3, prime);
+    float* preturi = new float[3]{100, 200, 300};
+    Fabrica f2("Fabrica Mobila", 3, preturi);
 
     // Testare constructor de copiere
-    Angajat a3(a2);
+    Fabrica f3(f2);
 
     // Testare operator =
-    a1 = a2;
+    f1 = f2;
 
     // Testare getter
-    float* primeCopiate = a2.getPrime();
-    cout << endl << "Prima valoare: " << primeCopiate[0];
-    delete[] primeCopiate;
+    float* preturiCopiate = f2.getPreturi();
+    cout << endl << "Primul pret: " << preturiCopiate[0];
+    delete[] preturiCopiate;
 
     // Testare setter
-    a3.setPrime(new float[2]{800, 1200}, 2);
+    f3.setPreturi(new float[2]{150, 250}, 2);
 
     // Testare metoda de afisare
-    a3.afisare();
+    f3.afisare();
 
     // Testare operator <<
-    cout << a2;
+    cout << f2;
 
-    // TESTARE OPERATOR CAST
-    cout << endl << "Numar prime a2: " << int(a2);
-    cout << endl << "Numar prime a3: " << int(a3);
+    // TESTARE OPERATOR *=
+    cout << endl << "INAINTE DE INMULTIRE:";
+    cout << f2;
+
+    f2 *= 2;
+
+    cout << endl << "DUPA INMULTIRE:";
+    cout << f2;
 
     return 0;
 }
